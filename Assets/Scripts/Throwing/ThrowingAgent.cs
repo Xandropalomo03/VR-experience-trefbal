@@ -367,7 +367,9 @@ public class ThrowingAgent : BaseSportAgent
 
         hasBall = false;
         hasThrown = true;
-        closestApproach = Vector3.Distance(currentBall.transform.position, target.transform.position);
+        closestApproach = target != null
+            ? Vector3.Distance(currentBall.transform.position, target.transform.position)
+            : float.MaxValue;
 
         DebugLogger.Log("THROW", $"hasBall false (released) angle={elev:F1} power={power:F1} yaw={yaw:F1} velocity={velocity}");
     }

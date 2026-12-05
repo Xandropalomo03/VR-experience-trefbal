@@ -60,11 +60,14 @@ public class VRBallThrow : MonoBehaviour
     {
         held = false;
 
-        // Gemiddelde van alle gebufferde snelheden
+        // Gemiddelde van de gevulde buffer-slots: bij een korte worp (minder dan
+        // velocityFrames frames vastgehouden) tellen lege slots niet mee als nul.
+        int filled = Mathf.Min(bufferIndex, velocityFrames);
         Vector3 avgVelocity = Vector3.zero;
-        foreach (Vector3 v in velocityBuffer)
-            avgVelocity += v;
-        avgVelocity /= velocityFrames;
+        for (int i = 0; i < filled; i++)
+            avgVelocity += velocityBuffer[i];
+        if (filled > 0)
+            avgVelocity /= filled;
 
         Vector3 throwVel = Vector3.ClampMagnitude(avgVelocity * throwMultiplier, maxSpeed);
         rb.linearVelocity = throwVel;
